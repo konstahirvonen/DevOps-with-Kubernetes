@@ -1,7 +1,7 @@
 FROM node:24
 
-WORKDIR /app
+WORKDIR /usr/src/app
 
-COPY app.js .
+COPY index.js .
 
-CMD ["node", "app.js"]
+CMD ["node", "index.js"]

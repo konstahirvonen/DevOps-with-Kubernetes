@@ -12,9 +12,11 @@ function randomString() {
 
 const App = () => {
 
+    const string = randomString()
+
     setInterval(() => {
         const date = new Date().toISOString("fi-FI")
-        console.log(date, randomString())
+        console.log(date, string)
     }, 5000)
 }
 
