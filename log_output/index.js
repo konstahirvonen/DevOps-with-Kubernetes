@@ -1,4 +1,8 @@
+const express = require("express")
+const app = express()
 
+app.use(express.static("dist"))
+app.use(express.json())
 
 function randomString() {
     const characters = "abcdefghijklmnopqrstuvwxyz"
@@ -10,14 +14,23 @@ function randomString() {
     return result
 }
 
-const App = () => {
+const string = randomString()
+let timestamp = new Date().toISOString()
 
-    const string = randomString()
+setInterval(() => {
+    timestamp = new Date().toISOString("fi-FI")
+    console.log(timestamp, string)
+}, 5000)
 
-    setInterval(() => {
-        const date = new Date().toISOString("fi-FI")
-        console.log(date, string)
-    }, 5000)
-}
 
-App()
+app.get("/", (req, res) => {
+    res.send({
+        timestamp: timestamp,
+        randomString: string,
+    })
+})
+
+const PORT = process.env.PORT || 3000
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`)
+}) 
