@@ -12,7 +12,21 @@ spec:
       labels:
         app: log-output
     spec:
+      volumes:
+        - name: shared-files
+          emptyDir: {}
       containers:
-        - name: log-output
+        - name: generator
           image: log-output:latest
           imagePullPolicy: IfNotPresent
+          command: ["node", "generator.js"]
+          volumeMounts:
+          - name: shared-files
+            mountPath: /usr/src/app/files
+        - name: output
+          image: log-output:latest
+          imagePullPolicy: IfNotPresent
+          command: ["node", "index.js"]
+          volumeMounts:
+          - name: shared-files
+            mountPath: /usr/src/app/files

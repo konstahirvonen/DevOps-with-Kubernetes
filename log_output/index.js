@@ -1,32 +1,16 @@
 const express = require("express")
+const fs = require("fs")
+
 const app = express()
 
-app.use(express.static("dist"))
-app.use(express.json())
-
-function randomString() {
-    const characters = "abcdefghijklmnopqrstuvwxyz"
-    let result = ""
-    const charactersLength = characters.length
-    for (let i = 0; i < 10; i++) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength))
-    }   
-    return result
-}
-
-const string = randomString()
-let timestamp = new Date().toISOString()
-
-setInterval(() => {
-    timestamp = new Date().toISOString("fi-FI")
-    console.log(timestamp, string)
-}, 5000)
-
+const filePath = "/usr/src/app/files/output.txt"
 
 app.get("/", (req, res) => {
-    res.send({
-        timestamp: timestamp,
-        randomString: string,
+    fs.readFile(filePath, "utf8", (err, data) => {
+        if (err) {
+            return res.status(503).send("Log file not ready yet")
+        }
+        res.type("text/plain").send(data)
     })
 })
 
