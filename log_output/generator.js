@@ -20,7 +20,7 @@ const string = randomString()
 const writeLine = () => {
     let timestamp = new Date().toISOString()
     const line = `${timestamp}: ${string}`
-    fs.appendFileSync(filePath, `${line}\n`, "utf8")
+    fs.writeFileSync(filePath, `${line}\n`, "utf8")
     console.log(line)
 }
 
