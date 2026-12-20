@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-app-f-dep
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-app-f
+  template:
+    metadata:
+      labels:
+        app: todo-app-f
+    spec:
+      containers:
+        - name: todo-app-f
+          image: todo-app-f:latest
+          imagePullPolicy: IfNotPresent
+          env:
+          - name: PORT
+            value: "80"

@@ -14,3 +14,4 @@
 - [1.8](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/1.8/the_project/backend)
 - [1.9](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/1.9/ping-pong)
 - [1.10](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/1.10/log_output)
+- [1.11](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/1.11)

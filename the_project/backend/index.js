@@ -1,16 +1,39 @@
 require("dotenv").config()
 const express = require("express")
+const fs = require("fs")
+const path = require("path")
 const app = express()
 
-app.use(express.static("dist"))
-app.use(express.json())
+const imagePath = path.join("./data", "image.jpg")
+const tenMinutes = 10 * 60 * 1000
+let refresh = false
 
-app.get("/", (req, res) => {
-    res.send(
-        `
-        <h1>Todo-app</h1>
-        `
-    )
+fs.mkdirSync(path.dirname(imagePath), { recursive: true })
+
+async function fetchImage() {
+    const res = await fetch("https://picsum.photos/1200")
+    fs.writeFileSync(imagePath, Buffer.from(await res.arrayBuffer()))
+}
+
+app.get("/image", async (req, res) => {
+    if (!fs.existsSync(imagePath)){
+        await fetchImage()
+    } else {
+        const age = Date.now() - fs.statSync(imagePath).mtimeMs
+
+        if (refresh) {
+            await fetchImage()
+            refresh = false
+        } else if (age > tenMinutes) {
+            refresh = true
+        }
+    }
+    res.sendFile(path.resolve(imagePath))
+})
+
+app.get("/shutdown", (req, res) => {
+    res.end()
+    process.exit(0)
 })
 
 const PORT = process.env.PORT || 3000

@@ -10,6 +10,20 @@ spec:
         pathType: Prefix
         backend:
           service:
+            name: todo-app-f-svc
+            port:
+              number: 2345
+      - path: /image
+        pathType: Prefix
+        backend:
+          service:
+            name: todo-app-svc
+            port:
+              number: 2345
+      - path: /shutdown
+        pathType: Prefix
+        backend:
+          service:
             name: todo-app-svc
             port:
               number: 2345
