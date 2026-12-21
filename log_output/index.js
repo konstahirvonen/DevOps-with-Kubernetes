@@ -4,31 +4,30 @@ const fs = require("fs")
 const app = express()
 
 const filePath = "/usr/src/app/files/output.txt"
-const filePathCounter = "/usr/src/app/files/counter.txt"
+const PINGPONG_URL = "http://ping-pong-svc:2345/pings"
 
 app.get("/", async (req, res) => {
+    let logData = ""
     try {
-        const logData = await fs.promises.readFile(filePath, "utf8")
-    
-        let counter = "0"
-        try {
-            const counterData = await fs.promises.readFile(filePathCounter, "utf8")
-            const trimmed = counterData.trim()
-            if (trimmed !== "") {
-                counter = trimmed
-            }
-        } catch (err) {
-            if (err.code != "ENOENT"){
-                throw err
-            }
-        }
-        res.type("text/plain").send(`${logData.trim()}\nPing / Pongs: ${counter}`)
+        logData = await fs.promises.readFile(filePath, "utf8")
     } catch (err) {
         if (err) {
             return res.status(503).send("File not ready yet")
         }
         res.status(503).send("Failed to read files")
     }
+
+    let counter = 0
+    try {
+        const response = await fetch(PINGPONG_URL)
+        if (response.ok) {
+            const data = await response.json()
+            counter = data.counter ?? 0
+            }
+        } catch (err) {
+            console.log("Failed to fecth pingpong counter:")
+        }
+    res.type("text/plain").send(`${logData.trim()}\nPing / Pongs: ${counter}`)
 })
 
 const PORT = process.env.PORT || 3000

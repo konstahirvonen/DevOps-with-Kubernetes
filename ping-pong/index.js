@@ -1,24 +1,17 @@
 const express = require("express")
 const app = express()
 
-const fs = require("fs")
-const path = require("path")
-
 app.use(express.json())
-
-const filePath = "/usr/src/app/files/counter.txt"
-
-fs.mkdirSync(path.dirname(filePath), { recursive: true })
 
 let counter = 0
 
-const write = () => {
-    fs.writeFileSync(filePath, `${counter += 1}`)
-}
-
 app.get("/pingpong", (req, res) => {
-    write()
+    counter += 1
     res.send(`pong ${counter}`)
+})
+
+app.get("/pings", (req, res) => {
+    res.json({ counter })
 })
 
 const PORT = process.env.PORT || 3000
