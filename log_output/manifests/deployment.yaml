@@ -17,6 +17,12 @@ spec:
         - name: shared-files
           persistentVolumeClaim:
             claimName: image-claim
+        - name: config-volume
+          configMap:
+            name: log-output-config
+            items:
+              - key: information.txt
+                path: information.txt
       containers:
         - name: generator
           image: log-output:latest
@@ -29,6 +35,15 @@ spec:
           image: log-output:latest
           imagePullPolicy: IfNotPresent
           command: ["node", "index.js"]
+          env:
+            - name: MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: log-output-config
+                  key: MESSAGE
           volumeMounts:
           - name: shared-files
             mountPath: /usr/src/app/files
+          - name: config-volume
+            mountPath: /etc/config
+            readOnly: true
