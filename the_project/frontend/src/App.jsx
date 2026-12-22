@@ -1,11 +1,35 @@
 import { useEffect, useState } from 'react'
+import todoService from './services/todos'
 
 const App = () => {
-  const todos = [
-    "Learn kubernetes",
-    "Deploy application to cluster",
-    "Configure persistent volumes"
-  ]
+  const [todo, setTodo] = useState("")
+  const [todos, setTodos] = useState([])
+
+  useEffect(() => {
+    todoService.getAll().then(data => {
+      if (Array.isArray(data)) {
+        setTodos(data)
+      }
+    })
+  }, [])
+
+  const addTodo = (e) => {
+    e.preventDefault()
+    
+    createTodo({
+      text: todo
+    })
+
+    setTodo("")
+  }
+
+  const createTodo = todoObject => {
+    todoService
+      .create(todoObject)
+      .then(returnedTodo => {
+        setTodos(todos.concat(returnedTodo))
+      })
+  }
 
   
   return (
@@ -23,8 +47,10 @@ const App = () => {
           placeholder="Enter a new todo (max 140 characters)"
           maxLength={140}
           type="text"
+          value={todo}
+          onChange={(e) => setTodo(e.target.value)}
         />
-        <button className="bg-green-500 rounded text-white h-10 px-6 shrink-0">
+        <button onClick={addTodo} className="bg-green-500 rounded text-white h-10 px-6 shrink-0 hover:bg-green-600">
           Send
         </button>
       </div>
@@ -36,7 +62,7 @@ const App = () => {
         <div className="flex flex-col gap-2 w-full">
           {todos.map((todo, index) => (
             <div key={index} className="flex items-center bg-gray-100 border-l-4 border-green-500 p-2 w-full h-14 rounded">
-              <p>{todo}</p>
+              <p>{todo.text}</p>
             </div>
           ))}
         </div>
