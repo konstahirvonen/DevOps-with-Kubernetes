@@ -9,8 +9,14 @@ let refresh = false
 
 fs.mkdirSync(path.dirname(imagePath), { recursive: true })
 
+const imageURL = process.env.IMAGE_URL
+
+if (!imageURL) {
+    throw new Error("IMAGE_URL Variable required")
+}
+
 async function fetchImage() {
-    const res = await fetch("https://picsum.photos/1200")
+    const res = await fetch(imageURL)
     fs.writeFileSync(imagePath, Buffer.from(await res.arrayBuffer()))
 }
 
