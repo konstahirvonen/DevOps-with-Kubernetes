@@ -16,19 +16,14 @@ const App = () => {
   const addTodo = (e) => {
     e.preventDefault()
     
-    createTodo({
-      text: todo
-    })
-
-    setTodo("")
-  }
-
-  const createTodo = todoObject => {
     todoService
-      .create(todoObject)
-      .then(returnedTodo => {
-        setTodos(todos.concat(returnedTodo))
-      })
+    .create({ text: todo })
+    .then(returnedTodo => {
+      setTodos(todos.concat(returnedTodo))
+      setTodo("")
+    })
+    .catch(err => alert(err.response?.data?.error ?? err.message))
+    .finally(() => setTodo(""))
   }
 
   
@@ -45,7 +40,6 @@ const App = () => {
         <input
           className="border-2 rounded border-green-500 flex-1 h-10 text-base p-2"
           placeholder="Enter a new todo (max 140 characters)"
-          maxLength={140}
           type="text"
           value={todo}
           onChange={(e) => setTodo(e.target.value)}
