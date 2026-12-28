@@ -5,6 +5,8 @@ const todosRouter = require("./routes/todos")
 
 const app = express()
 
+app.get("/", (req, res) => res.sendStatus(200))
+
 app.use(express.json())
 app.use(imageRouter)
 app.use(systemRouter)

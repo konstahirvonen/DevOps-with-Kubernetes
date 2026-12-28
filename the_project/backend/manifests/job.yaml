@@ -22,4 +22,4 @@ spec:
                   URL=$(curl -fsS -A "todo-cronjob" -o /dev/null -w '%{redirect_url}' https://en.wikipedia.org/wiki/Special:Random)
                   curl -fsS -X POST -H "Content-Type: application/json" \
                     -d "{\"text\": \"Read $URL\"}" \
-                    http://todo-app-svc:2345/todos
+                    http://todo-app-svc:80/todos
