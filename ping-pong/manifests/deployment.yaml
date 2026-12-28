@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
         - name: ping-pong
-          image: konstahirvonen/ping-pong:latest
-          imagePullPolicy: IfNotPresent
+          image: konstahirvonen/ping-pong:gke
+          imagePullPolicy: Always
           env:
             - name: DB_HOST
               value: postgres-svc

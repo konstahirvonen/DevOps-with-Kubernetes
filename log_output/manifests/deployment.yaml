@@ -15,8 +15,7 @@ spec:
     spec:
       volumes:
         - name: shared-files
-          persistentVolumeClaim:
-            claimName: image-claim
+          emptyDir: {}
         - name: config-volume
           configMap:
             name: log-output-config
@@ -25,15 +24,15 @@ spec:
                 path: information.txt
       containers:
         - name: generator
-          image: log-output:latest
-          imagePullPolicy: IfNotPresent
+          image: konstahirvonen/log-output:gke
+          imagePullPolicy: Always
           command: ["node", "generator.js"]
           volumeMounts:
           - name: shared-files
             mountPath: /usr/src/app/files
         - name: output
-          image: log-output:latest
-          imagePullPolicy: IfNotPresent
+          image: konstahirvonen/log-output:gke
+          imagePullPolicy: Always
           command: ["node", "index.js"]
           env:
             - name: MESSAGE

@@ -36,3 +36,10 @@
 - [2.10](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/2.10/the_project)
 
 </details>
+
+<details>
+<summary><h3>Chapter 4</h3></summary>
+
+- [3.1](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.1/ping-pong)
+
+</details>

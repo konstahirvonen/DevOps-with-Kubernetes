@@ -5,7 +5,7 @@ const path = require("path")
 const app = express()
 
 const filePath = "/usr/src/app/files/output.txt"
-const PINGPONG_URL = "http://ping-pong-svc:2345/pings"
+const PINGPONG_URL = "http://ping-pong-svc:80/pings"
 const configFilePath = path.join("/etc/config", "information.txt")
 const message = process.env.MESSAGE
 
