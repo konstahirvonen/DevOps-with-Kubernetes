@@ -41,5 +41,8 @@
 <summary><h3>Chapter 4</h3></summary>
 
 - [3.1](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.1/ping-pong)
+- [3.2](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.2)
+- [3.3](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.3/gateway)
+- [3.4](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.4/gateway)
 
 </details>
