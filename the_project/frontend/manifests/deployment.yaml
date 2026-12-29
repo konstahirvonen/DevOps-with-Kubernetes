@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: todo-app-f
-          image: konstahirvonen/todo-app-f:latest
+          image: PROJECT/FRONTEND
           imagePullPolicy: IfNotPresent
           env:
           - name: PORT
