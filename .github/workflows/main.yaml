@@ -63,8 +63,13 @@ jobs:
       - name: Deploy
         working-directory: the_project
         run: |
+          NAMESPACE=${GITHUB_REF_NAME}
+          if [ "$NAMESPACE" = "main" ]; then NAMESPACE=project; fi
+
+          kubectl create namespace $NAMESPACE || true
+          kustomize edit set namespace $NAMESPACE
           kustomize edit set image PROJECT/BACKEND=$BACKEND PROJECT/FRONTEND=$FRONTEND
           kustomize build . | kubectl apply -f -
-          kubectl rollout status deployment todo-app-dep -n project
-          kubectl rollout status deployment todo-app-f-dep -n project
-          kubectl get services -n project -o wide
+          kubectl rollout status deployment todo-app-dep -n $NAMESPACE
+          kubectl rollout status deployment todo-app-f-dep -n $NAMESPACE
+          kubectl get gateway -n $NAMESPACE
