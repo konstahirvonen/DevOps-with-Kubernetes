@@ -44,5 +44,9 @@
 - [3.2](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.2)
 - [3.3](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.3/gateway)
 - [3.4](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.4/gateway)
+- [3.5](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.5/the_project)
+- [3.6](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.6)
+- [3.7](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.7)
+- [3.8](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.8/.github/workflows)
 
 </details>
