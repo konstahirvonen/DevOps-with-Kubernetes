@@ -50,3 +50,35 @@
 - [3.8](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.8/.github/workflows)
 
 </details>
+
+<details>
+<summary>DBaaS vs DIY</summmary>
+
+### DBaaS
+
+**Pros**
+- Little maintenance. Google handles minor version updates, OS patching and the underlying hardware
+- Build-in automated backups and point in time recovery, restorable from console or with gcloud
+- High availability with automatic failover is a configuration option
+- Data lives outside the cluster so deleting the GKE cluster does not delete the database
+
+**Cons**
+- More expensive. You pay for a separate instance and its storage
+- More initial setup. Enabling APIs, creating the instance, configuring networking
+- Less control over configuration and extensions
+
+### DIY
+
+**Pros**
+- Easy to start. Statefulset, service and a secret
+- Cheaper for small projects
+- Full control over version, configuration and extensions
+- Portable. Same manifests work locally (k3d) with minor changes
+
+**Cons**
+- You are responsible for updates, monitoring, tuning and recovery
+- Backups must be set up yourself
+- Restoring is manual and should be tested regularly
+- Deleting the namespace or cluster can delete the data
+
+</details>
