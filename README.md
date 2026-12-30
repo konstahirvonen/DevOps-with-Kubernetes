@@ -48,8 +48,8 @@
 - [3.6](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.6)
 - [3.7](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.7)
 - [3.8](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.8/.github/workflows)
-
-</details>
+- [3.9](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.9)
+- [3.10](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.10/the_project)
 
 <details>
 <summary>DBaaS vs DIY</summary>
@@ -80,5 +80,7 @@
 - Backups must be set up yourself
 - Restoring is manual and should be tested regularly
 - Deleting the namespace or cluster can delete the data
+
+</details>
 
 </details>
