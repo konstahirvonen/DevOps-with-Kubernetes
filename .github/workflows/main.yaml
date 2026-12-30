@@ -2,6 +2,8 @@ name: Release application
 
 on:
   push:
+    branches:
+      - "**"
     paths:
       - "the_project/**"
       - ".github/workflows/main.yaml"

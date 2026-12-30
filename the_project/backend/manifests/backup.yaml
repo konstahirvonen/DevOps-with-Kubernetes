@@ -1,0 +1,47 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: todo-backup
+  namespace: project
+spec:
+  schedule: "0 3 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          volumes:
+            - name: backup
+              emptyDir: {}
+            - name: sa-key
+              secret:
+                secretName: storage-sa-key
+          initContainers:
+            - name: dump
+              image: postgres:16
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: postgres-secret
+                      key: POSTGRES_PASSWORD
+              command: ["pg_dump", "-h", "postgres-svc", "-U", "postgres", "-d", "postgres", "-f", "/backup/backup.sql"]
+              volumeMounts:
+                - name: backup
+                  mountPath: /backup
+          containers:
+            - name: upload
+              image: google/cloud-sdk:slim
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -e
+                  gcloud auth activate-service-account --key-file=/secrets/key.json
+                  gcloud storage cp /backup/backup.sql gs://dwk-gke-519013-todo-backups/todo-$(date +%F-%H%M).sql
+              volumeMounts:
+                - name: backup
+                  mountPath: /backup
+                - name: sa-key
+                  mountPath: /secrets
+                  readOnly: true

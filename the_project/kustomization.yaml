@@ -8,6 +8,7 @@ resources:
   - backend/postgres/secret.yaml
   - backend/postgres/service.yaml
   - backend/postgres/statefulset.yaml
+  - backend/manifests/backup.yaml
   - gateway/gateway.yaml
   - gateway/route.yaml
   - frontend/manifests/deployment.yaml
