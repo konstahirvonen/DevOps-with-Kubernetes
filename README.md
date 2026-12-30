@@ -54,7 +54,7 @@
 <details>
 <summary>DBaaS vs DIY</summmary>
 
-### DBaaS
+<h3>DBaaS</h3>
 
 **Pros**
 - Little maintenance. Google handles minor version updates, OS patching and the underlying hardware
@@ -67,7 +67,7 @@
 - More initial setup. Enabling APIs, creating the instance, configuring networking
 - Less control over configuration and extensions
 
-### DIY
+<h3>DIY</h3>
 
 **Pros**
 - Easy to start. Statefulset, service and a secret
