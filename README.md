@@ -83,4 +83,10 @@
 
 </details>
 
+<details>
+<summary>Logs</summary>
+![Logs](images/logs.png)
+</details>
+
+
 </details>
