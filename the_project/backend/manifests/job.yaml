@@ -14,6 +14,13 @@ spec:
             - name: new-todo
               image: curlimages/curl:8.11.1
               imagePullPolicy: IfNotPresent
+              resources:
+                limits:
+                  cpu: "50m"
+                  memory: "64Mi"
+                requests:
+                  cpu: "10m"
+                  memory: "16Mi"
               command:
               - /bin/sh
               - -c
