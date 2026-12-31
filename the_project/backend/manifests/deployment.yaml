@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: todo-app
-          image: PROJECT/FRONTEND
+          image: PROJECT/BACKEND
           imagePullPolicy: IfNotPresent
           resources:
             limits:
