@@ -42,6 +42,16 @@ app.get("/", async (req, res) => {
     res.type("text/plain").send(`file content: ${configContent}\n env variable: MESSAGE=${message}\n${logData.trim()}\nPing / Pongs: ${counter}`)
 })
 
+app.get("/healthz", async (req, res) => {
+    try {
+        const response = await fetch(PINGPONG_URL, { signal: AbortSignal.timeout(2000) })
+        if (!response.ok) return res.sendStatus(500)
+        res.sendStatus(200)
+    } catch (err) {
+        res.sendStatus(500)
+    }
+})
+
 const PORT = process.env.PORT || 3000
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`)

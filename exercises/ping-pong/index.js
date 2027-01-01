@@ -21,6 +21,15 @@ async function initDb() {
     `)
 }
 
+app.get("/healthz", async (req, res) => {
+    try {
+        await pool.query("SELECT 1")
+        res.sendStatus(200)
+    } catch (err) {
+        res.sendStatus(500)
+    }
+})
+
 app.get("/", async (req, res) => {
     const result = await pool.query(`
             INSERT INTO ping_pong (id, count)

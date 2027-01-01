@@ -53,7 +53,6 @@
 - [3.11](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.11/the_project)
 - [3.12](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.12)
 
-<details>
 <summary>DBaaS vs DIY</summary>
 
 ### DBaaS
@@ -83,14 +82,8 @@
 - Restoring is manual and should be tested regularly
 - Deleting the namespace or cluster can delete the data
 
-</details>
-
-<details>
 <summary>Logs</summary>
 
 ![Logs](images/logs.png)
-
-</details>
-
 
 </details>

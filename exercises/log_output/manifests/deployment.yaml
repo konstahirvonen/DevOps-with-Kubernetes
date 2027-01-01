@@ -24,15 +24,21 @@ spec:
                 path: information.txt
       containers:
         - name: generator
-          image: konstahirvonen/log-output:gke
-          imagePullPolicy: Always
+          image: log-output:latest
+          imagePullPolicy: IfNotPresent
           command: ["node", "generator.js"]
           volumeMounts:
           - name: shared-files
             mountPath: /usr/src/app/files
         - name: output
-          image: konstahirvonen/log-output:gke
-          imagePullPolicy: Always
+          image: log-output:latest
+          imagePullPolicy: IfNotPresent
+          readinessProbe:
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            httpGet:
+              path: /healthz
+              port: 3000
           command: ["node", "index.js"]
           env:
             - name: MESSAGE
