@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import todoService from './services/todos'
+import axios from 'axios'
 
 const App = () => {
   const [todo, setTodo] = useState("")
   const [todos, setTodos] = useState([])
+  const [healthy, setHealthy] = useState(true)
 
   useEffect(() => {
     todoService.getAll().then(data => {
@@ -11,6 +13,17 @@ const App = () => {
         setTodos(data)
       }
     })
+  }, [])
+
+  useEffect(() => {
+    const check = () => 
+      fetch("/healthz")
+        .then(res => setHealthy(res.ok))
+        .catch(() => setHealthy(false))
+
+    check()
+    const interval = setInterval(check, 3000)
+    return () => clearInterval(interval)
   }, [])
 
   const addTodo = (e) => {
@@ -25,7 +38,6 @@ const App = () => {
     .catch(err => alert(err.response?.data?.error ?? err.message))
     .finally(() => setTodo(""))
   }
-
   
   return (
     <div className="flex flex-col items-center justify-center p-4">
@@ -62,6 +74,17 @@ const App = () => {
         </div>
 
       </div>
+
+      <div className='p-4'>
+        <button onClick={() => axios.post("/break")} className="bg-red-500 rounded text-white h-10 px-6 shrink-0 hover:bg-red-600">break the app</button>
+      </div>
+
+      {!healthy && (
+        <div className='fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-[32rem] maw-w-[90vw] rounded-xl bg-red-500/80 border border-red-600 p-6 text-center shadow-lg'>
+          <h2 className='text-4xl font-bold'>System failure</h2>
+          <p className='mt-4'>The todo app is currently unhealthy. Please wait to recover</p>
+        </div>
+      )}
 
     </div>
   )

@@ -15,7 +15,16 @@ spec:
     spec:
       containers:
         - name: todo-app-f
-          image: PROJECT/FRONTEND
+          image: todo-app-f:latest
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+          livenessProbe:
+            initialDelaySeconds: 20
+            httpGet:
+              path: /
+              port: 80
           imagePullPolicy: IfNotPresent
           resources:
             limits:
