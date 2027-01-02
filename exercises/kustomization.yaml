@@ -3,7 +3,8 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - manifests/ingress.yaml
-  - ping-pong/manifests/deployment.yaml
+  - ping-pong/manifests/rollout.yaml
+  - ping-pong/manifests/analysistemplate.yaml
   - ping-pong/manifests/service.yaml
   - ping-pong/postgres/secret.yaml
   - ping-pong/postgres/service.yaml

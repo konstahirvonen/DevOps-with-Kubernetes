@@ -53,7 +53,7 @@
 - [3.11](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.11/the_project)
 - [3.12](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/3.12)
 
-<summary>DBaaS vs DIY</summary>
+### DBaaS vs DIY
 
 ### DBaaS
 
@@ -82,7 +82,7 @@
 - Restoring is manual and should be tested regularly
 - Deleting the namespace or cluster can delete the data
 
-<summary>Logs</summary>
+### Logs
 
 ![Logs](images/logs.png)
 
@@ -93,6 +93,8 @@
 
 - [4.1](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/4.1/exercises)
 - [4.2](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/4.2/the_project)
+- [4.3](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/4.3)
+
 
 ### 4.3
 Query: sum(kube_pod_info{namespace="monitoring", created_by_kind="StatefulSet"})
