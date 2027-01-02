@@ -38,6 +38,12 @@ const App = () => {
     .catch(err => alert(err.response?.data?.error ?? err.message))
     .finally(() => setTodo(""))
   }
+
+  const markDone = (id) => {
+    todoService.markDone(id).then(updated => {
+      setTodos(todos.map(t => t.id === id ? updated : t))
+    })
+  }
   
   return (
     <div className="flex flex-col items-center justify-center p-4">
@@ -66,9 +72,20 @@ const App = () => {
         <h1 className="text-2xl font-bold">Todos</h1>
 
         <div className="flex flex-col gap-2 w-full">
-          {todos.map((todo, index) => (
-            <div key={index} className="flex items-center bg-gray-100 border-l-4 border-green-500 p-2 w-full h-14 rounded">
-              <p>{todo.text}</p>
+          {todos.map((todo) => (
+            <div
+              key={todo.id}
+              className={`flex items-center justify-between bg-gray-100 border-l-4 p-2 w-full h-14 rounded ${todo.done ? "border-gray-500" : "border-green-500"}`}
+            >
+              <p className={todo.done ? "text-gray-500 line-through" : ""}>{todo.text}</p>
+
+              {todo.done ? (
+                <span className="text-green-600 text-xl">Done</span>
+              ) : (
+                <button onClick={() => markDone(todo.id)} className="bg-blue-500 rounded text-white h-10 px-6 shrink-0 hover:bg-blue-600">
+                  Mark done
+                </button>
+              )}
             </div>
           ))}
         </div>

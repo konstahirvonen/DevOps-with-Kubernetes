@@ -11,4 +11,9 @@ const create = async (newTodo) => {
     return response.data
 }
 
-export default { getAll, create }
+const markDone = async (id) => {
+    const response = await axios.put(`${baseUrl}/${id}`, { done: true })
+    return response.data
+}
+
+export default { getAll, create, markDone }
