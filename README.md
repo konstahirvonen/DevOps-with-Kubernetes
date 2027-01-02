@@ -87,3 +87,14 @@
 ![Logs](images/logs.png)
 
 </details>
+
+<details>
+<summary><h3>Chapter 5</h3></summary>
+
+- [4.1](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/4.1/exercises)
+- [4.2](https://github.com/konstahirvonen/DevOps-with-Kubernetes/tree/4.2/the_project)
+
+### 4.3
+Query: sum(kube_pod_info{namespace="monitoring", created_by_kind="StatefulSet"})
+
+</details>
